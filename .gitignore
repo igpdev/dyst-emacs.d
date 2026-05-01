@@ -1,0 +1,76 @@
+# Compiled elisp files
+*.elc
+
+# Auto-save files
+*~
+\#*\#
+.\#*
+
+# Backup files
+*.bak
+
+# Undo tree history
+undo-tree-hist/
+
+# Tramp files
+tramp
+
+# Projectile cache
+.projectile
+
+# Recent files
+recentf
+
+# Savehist
+history
+
+# Places
+places
+
+# Bookmarks
+bookmarks
+
+# Eshell history
+eshell/history
+
+# Elpa (packages) - optional:
+# Ignore if you reinstall packages automatically
+elpa/
+
+# Straight.el repos/builds (if using straight)
+straight/build/
+straight/repos/
+
+# Cache directories
+.cache/
+.cache/*
+
+# LSP / Eglot caches
+lsp-session-v1
+.eglot/
+
+# Org mode
+org-id-locations
+
+# Company mode cache
+company-statistics-cache.el
+
+# Flycheck
+flycheck_*.el
+
+# Server file
+server/
+
+# Custom file (optional, if machine-specific)
+custom.el
+
+# Native compilation cache (Emacs 28+)
+eln-cache/
+
+# Transient (Magit)
+transient/
+
+# Magit process files
+magit-process
+/.lsp-session-v1
+/projects.eld

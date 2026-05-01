@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: def
+# key: ydef
+# --
+def ${1:method_name}
+  $0
+end

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: erb expression
+# key: ee
+# --
+<%= ${1:expression} %>

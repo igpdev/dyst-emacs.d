@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: imports
+# key: yimp
+# --
+// Core imports
+// 3rd party imports
+// Project imports
+$0
