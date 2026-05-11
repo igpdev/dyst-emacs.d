@@ -28,6 +28,7 @@
   "Flag to prevent recursion when disabling `minuet-auto-suggestion-mode'.")
 
 (use-package minuet
+  :disabled
   :bind
   (("M-y" . #'minuet-complete-with-minibuffer)
    ("M-i" . #'minuet-show-suggestion)
