@@ -5,6 +5,7 @@
 
 ;;; Code:
 (use-package magit
-  :ensure t)
-
+  :ensure t
+  :custom
+  (magit-completing-read-function #'ivy-completing-read))
 ;;; version-control__magit.el ends here
