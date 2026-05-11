@@ -37,6 +37,7 @@
 
 ;; ::package
 (use-package ob-aider
+  :disabled t
   :ensure t
   :defer t)
 

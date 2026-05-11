@@ -4,27 +4,27 @@
 ;; AI development module providing a GPT/LLM chat interface in Emacs via gptel.
 ;;
 ;; Features:
-;; - Supports multiple backends: Ollama (local) and Groq (API-based)
+;; - Supports multiple backends: llama.cpp (local) and Groq (API-based)
 ;; - Full-window display for chat buffers
 ;; - Auto-disable hl-line in chat buffers for clarity
 ;; - Easy keybindings to start chat, send, or rewrite text
 ;; - Defaults to org-mode for buffer context
 ;;
 ;; Index:
-;; ::backends       - Configure Ollama and Groq backends
+;; ::backends       - Configure llama.cpp and Groq backends
 ;; ::display        - Full-window buffer display
 ;; ::hl-line        - Disable hl-line-mode in chat buffers
 ;; ::commands       - Start or switch to chat buffer
 ;; ::keybindings    - Custom keybindings for chat operations
 ;;
 ;; Tags:
-;; AI, LLM, GPT, Chat, Emacs, Ollama, Groq, live-coding
+;; AI, LLM, GPT, Chat, Emacs, llama.cpp, Groq, live-coding
 
 ;;; Code:
 
 ;; ::backends
-(defvar ai/gptel-ollama-backend nil
-  "Local Ollama backend for gptel.")
+(defvar ai/gptel-llamacpp-backend nil
+  "Local llama.cpp backend for gptel.")
 (defvar ai/gptel-groq-backend nil
   "Remote Groq backend for gptel.")
 
@@ -46,27 +46,16 @@
   :hook (gptel-mode . visual-line-mode)
   :config
 
-  ;; === Local Ollama backend
-  (setq ai/gptel-ollama-backend
-        (gptel-make-ollama "Ollama"
-                           :host "localhost:11434"
+  ;; === Local llama.cpp backend (gemma-4-E2B-it-Q8_0)
+  (setq ai/gptel-llamacpp-backend
+        (gptel-make-openai "llama-cpp"
                            :stream t
-                           :models '("deepseek-r1:"
-                                     "deepseek-r1:8b"
-                                     "deepseek-r1:14b"
-                                     "deepseek-coder:6.7b"
-                                     "deepseek-coder-v2:16b-lite-instruct-q5_0"
-                                     "llama2"
-                                     "codellama"
-                                     "mistral"
-                                     "codegemma"
-                                     "openchat"
-                                     "gemma"
-                                     "qwen2.5-coder:7b-instruct-q4_K_M"
-                                     "starcoder2")))
+                           :protocol "http"
+                           :host "localhost:8081"
+                           :models '(gemma-4-E2B-it-Q8_0)))
 
-  (setq-default gptel-backend ai/gptel-ollama-backend)
-  (setq gptel-model 'qwen2.5-coder:7b-instruct-q4_K_M)
+  (setq-default gptel-backend ai/gptel-llamacpp-backend)
+  (setq gptel-model 'gemma-4-E2B-it-Q8_0)
 
   ;; === Groq backend (optional)
   (setq ai/gptel-groq-backend
@@ -74,16 +63,13 @@
                            :host "api.groq.com"
                            :endpoint "/openai/v1/chat/completions"
                            :stream t
-                           :key "" ;; your grok api key
+                           :key "" ;; your groq api key
                            :models '(llama-3.1-70b-versatile
                                      llama-3.1-8b-instant
                                      llama3-70b-8192
                                      llama3-8b-8192
                                      mixtral-8x7b-32768
                                      gemma-7b-it)))
-
-  ;;(setq-default gptel-backend ai/gptel-groq-backend)
-  ;;(setq gptel-model 'llama3-70b-8192)
 
   (setq gptel-default-mode 'org-mode)
 
@@ -114,8 +100,8 @@
         (org-mode))
       (unless gptel-mode
         (gptel-mode))
-      (setq-local gptel-backend ai/gptel-ollama-backend)
-      (setq-local gptel-model 'deepseek-coder:6.7b)))
+      (setq-local gptel-backend ai/gptel-llamacpp-backend)
+      (setq-local gptel-model 'gemma-4-E2B-it-Q8_0)))
 
   ;; ::keybindings
   :bind (("C-c C-g c" . my/gptel-ollama)
